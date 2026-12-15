@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Client Registration | LEILIANSHOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">LEILIAN<span>SHOP</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Back to Boutique</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <p class="eyebrow">PRIVATE CLIENT PRIVILEGE</p>
+      <h1>Join the Collector Registry</h1>
+      <p class="auth-desc">
+        Create your personal account to reserve limited-edition diamond timepieces and track orders.
+      </p>
+
+      <form id="register-form" class="luxury-form">
+        <label>
+          Full Name
+          <input type="text" id="full_name" required placeholder="e.g. Leila Almazova" />
+        </label>
+        <label>
+          Email Address
+          <input type="email" id="email" required placeholder="collector@leilianshop.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" required minlength="6" placeholder="Minimum 6 characters" />
+        </label>
+        <button type="submit" class="btn-gold full-width">Create Collector Account</button>
+      </form>
+
+      <p id="register-status" class="status-msg"></p>
+    </div>
+  </main>
+
+  <script src="js/shop-api.js"></script>
+</body>
+</html>
