@@ -1,6 +1,5 @@
-# leilian-shop
 # Leiliansera – My Online Shop
-Student code: ____________     My shop sells: Luxury diamond watches and haute horlogerie timepieces
+Student code: 1/ Aliya Uzakova| My shop sells: Luxury diamond watches and haute horlogerie timepieces
 
 ## 1. My files
 | File | Part | What it does |
