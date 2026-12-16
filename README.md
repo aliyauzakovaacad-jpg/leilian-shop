@@ -1,38 +1,42 @@
 # Leiliansera – My Online Shop
-Student code: 1/ Aliya Uzakova| My shop sells: Luxury diamond watches and haute horlogerie timepieces
+Student code: 1/ Aliya Uzakova     My shop sells: Luxury diamond watches and diamond timepieces
 
 ## 1. My files
 | File | Part | What it does |
 | :--- | :--- | :--- |
-| `index.html` | Frontend | Displays the Leiliansera luxury diamond watch catalog and the diamond carat weight filter. |
-| `css/style.css` | Frontend | Styles the boutique with a dark emerald-black background, gold accents, responsive grid cards, and hover effects. |
-| `js/shop-api.js` | Frontend | Fetches watch data from the backend API, filters watches by carat weight, sends registration data, and creates orders. |
-| `register.html` | Frontend | Provides a private client registration form to create an account in Leiliansera. |
-| `server.py` | Backend | Runs the Python HTTP server, initializes `shop.db`, and handles `/api/products`, `/api/register`, and `/api/orders`. |
-| `database.sql` | Database | Contains the SQL schema for 5 relational tables (`categories`, `products`, `users`, `orders`, `reviews`) and 6 diamond watches. |
-| `shop.db` | Database | The live SQLite database file storing Leiliansera watches, collections, registered users, orders, and reviews. |
+| `index.html` | Frontend | Main boutique page where visitors browse the 6 diamond watches, filter them by carat weight, see product photos, and click to reserve a timepiece. |
+| `css/style.css` | Frontend | Controls the visual design of the boutique: clean white background, soft pink accents, product grid cards, color swatches, and responsive layout for desktop and mobile. |
+| `js/shop-api.js` | Frontend | Handles the interactive logic on the page: fetches watches from `server.py` (with a built-in fallback catalog for static preview), filters watches by carat weight, registers new users, and sends reservation requests. |
+| `register.html` | Frontend | Dedicated registration page where visitors enter their name, email, and password to join the Leiliansera Private Club. |
+| `server.py` | Backend | Python HTTP server that runs the project locally on `localhost:8000`, creates `shop.db` from `database.sql` if needed, and handles `/api/products`, `/api/register`, and `/api/orders`. |
+| `database.sql` | Database | SQL setup script that builds all 5 relational tables (`categories`, `products`, `users`, `orders`, `reviews`) and fills them with 3 watch collections, 6 watches, and starter records. |
+| `shop.db` | Database | The live SQLite database file where all watch models, collections, registered clients, watch reservations, and reviews are permanently saved. |
 
 ## 2. Diagram
 ![Architecture Diagram](images/diagram.png)
 
 **My diagram in words:**
-When a client opens `index.html` or submits `register.html`, `js/shop-api.js` sends an HTTP **request** (such as `GET /api/products` or `POST /api/register`) to `server.py`. The Python backend executes an **SQL query** on `shop.db` (created from `database.sql`), receives the matching database **rows** (like watch prices, carat weights, or new user IDs), and sends a JSON **response** back to the frontend to display on the page.
+My shop is split into three connected layers so the browser never talks to the database directly:
+1. **Request:** When a visitor opens `index.html` or submits `register.html`, `js/shop-api.js` sends an HTTP request (`GET /api/products`, `POST /api/register`, or `POST /api/orders`) to `server.py`.
+2. **SQL query:** The Python backend (`server.py`) receives that request, checks the data, and runs a matching SQL command (`SELECT` or `INSERT`) on `shop.db`.
+3. **Rows:** SQLite searches or updates the tables in `shop.db` and returns the matching rows (such as the list of 6 diamond watches or the new client's ID) back to `server.py`.
+4. **Response:** `server.py` packs those rows into JSON format and sends an HTTP response (`200 OK` or `201 Created`) back to `js/shop-api.js`, which updates the cards or shows a confirmation message on screen.
 
 ## 3. Database
 ![Database Schema](images/database.png)
 
 **1. What does each table store?**
-* `categories`: Stores the 3 watch collections of Leiliansera (`Royal Geneva`, `Celestial Tourbillon`, `Nocturne Diamond`) and their descriptions.
-* `products`: Stores the 6 diamond watches for sale, including their name, price in USD, diamond weight in carats (`carat_weight`), case material, and `category_id`.
-* `users`: Stores registered private clients (`id`, `full_name`, `email`, and `password`).
-* `orders`: Stores customer watch reservations, recording which user bought which watch, the quantity, and the order date.
-* `reviews`: Stores client ratings (1–5) and comments for specific diamond watches.
+* `categories`: Stores the 3 watch collections in the boutique (`Royal Geneva`, `Celestial Tourbillon`, and `Nocturne Diamond`), including each collection's `id`, `name`, and short `description`.
+* `products`: Stores the 6 diamond watches available in the shop (`id`, `name`, `price` in USD, `carat_weight` in carats, `case_material` such as Platinum 950 or 18k Rose Gold, and `category_id` linking each watch to its collection).
+* `users`: Stores registered clients (`id`, `full_name`, unique `email`, and `password`) so customers can have their own account in the Private Club.
+* `orders`: Stores watch reservations (`id`, `user_id`, `product_id`, `quantity`, and `order_date`), recording every reservation made on the website.
+* `reviews`: Stores customer feedback (`id`, `user_id`, `product_id`, `rating` from 1 to 5, and `comment`) for specific watch models.
 
 **2. What is a primary key? Example from your tables.**
-A primary key is a unique identification number assigned to every single row in a table so that no two records can ever be confused. For example, in `products`, `id` is the primary key (`1` for *Leiliansera Imperial Solitaire*, `2` for *Leiliansera Celestial Tourbillon*).
+A primary key is a unique identification number (`id`) assigned automatically to every row in a table so the database can tell every record apart, even if two items share similar details. For example, in the `products` table, `id` is the primary key: `id = 1` uniquely identifies *Leiliansera Imperial Solitaire*, while `id = 2` uniquely identifies *Leiliansera Celestial Tourbillon*.
 
 **3. How does the table orders connect users and products?**
-The `orders` table acts as a bridge using two foreign keys: `user_id` (linked to `users.id`) and `product_id` (linked to `products.id`). For example, row `1` in `orders` links `user_id = 1` (Amina Alieva) to `product_id = 2` (Leiliansera Celestial Tourbillon).
+The `orders` table acts as a link between `users` and `products` by holding two foreign keys: `user_id` (which points to `users.id`) and `product_id` (which points to `products.id`). Instead of copying a user's name and watch price into every order row, `orders` simply stores the two IDs — for example, `user_id = 1` (Amina Alieva) and `product_id = 2` (*Leiliansera Celestial Tourbillon*) — keeping the database clean and avoiding duplicate data.
 
 ## 4. SQL queries
 | Task | SQL query |
@@ -45,19 +49,4 @@ The `orders` table acts as a bridge using two foreign keys: `user_id` (linked to
 
 ## 5. In my words
 **1. What does the frontend of my shop do?**
-The frontend (`index.html`, `register.html`, `css/style.css`, and `js/shop-api.js`) is the visual luxury storefront of Leiliansera that customers see and interact with in their browser. It renders the 6 diamond watches in a dark-and-gold grid, lets users filter timepieces by diamond carat weight (`5.0+ Carats` or `Under 5.0 Carats`), register as a VIP client, and click "Reserve Timepiece" to place an order.
-
-**2. What does the backend of my shop do?**
-The backend (`server.py`) acts as the secure middleman between the browser and the database. When the frontend asks for watches or submits a form, `server.py` receives the HTTP request, translates it into safe SQL commands for `shop.db`, and sends back structured JSON responses so the browser never touches the database directly.
-
-**3. Why does my shop need a database?**
-Leiliansera needs a database (`shop.db`) so that luxury watch inventory, customer accounts, orders, and reviews are stored permanently instead of disappearing when the page refreshes. Using 5 relational tables also prevents duplicate data and lets us connect each order to a specific client and watch model.
-
-**4. What happens when a user clicks "Register"? Write the steps.**
-1. The user fills out their name, email, and password in `register.html` and clicks "Create Account".
-2. JavaScript (`shop-api.js`) intercepts the form submission and sends a `POST` request with the user's JSON data to `/api/register` on `server.py`.
-3. `server.py` runs an `INSERT INTO users` SQL query to save the new client into `shop.db` and generates a unique `user_id`.
-4. The server sends back a `201` JSON response with the new `user_id`, and `shop-api.js` saves it in `localStorage` and displays a confirmation message on the screen.
-
-**5. What was the most difficult part? How did I solve it?**
-The most difficult part was connecting all three layers (Frontend JavaScript, Python `server.py`, and the 5-table SQLite database) so that real watches loaded dynamically and registration/orders saved properly without errors. I solved it by testing each API endpoint (`/api/products`, `/api/register`, `/api/orders`) step by step, checking `shop.db` tables with SQL queries, and adding a diamond carat weight filter in `shop-api.js` to make the catalog interactive.
+The frontend (`index.html`, `register.html`, `css/style.css`, and `js
