@@ -5,7 +5,8 @@ const FALLBACK_WATCHES = [
         price: 45000,
         carat_weight: 3.5,
         case_material: "18k White Gold",
-        category_name: "Royal Geneva"
+        category_name: "Royal Geneva",
+        image: "images/watch-1.jpg"
     },
     {
         id: 2,
@@ -13,7 +14,8 @@ const FALLBACK_WATCHES = [
         price: 120000,
         carat_weight: 8.2,
         case_material: "Platinum 950",
-        category_name: "Celestial Tourbillon"
+        category_name: "Celestial Tourbillon",
+        image: "images/watch-2.jpg"
     },
     {
         id: 3,
@@ -21,7 +23,8 @@ const FALLBACK_WATCHES = [
         price: 38500,
         carat_weight: 2.8,
         case_material: "18k Rose Gold",
-        category_name: "Royal Geneva"
+        category_name: "Royal Geneva",
+        image: "images/watch-3.jpg"
     },
     {
         id: 4,
@@ -29,7 +32,8 @@ const FALLBACK_WATCHES = [
         price: 64000,
         carat_weight: 5.1,
         case_material: "Black Titanium & Gold",
-        category_name: "Nocturne Diamond"
+        category_name: "Nocturne Diamond",
+        image: "images/watch-4.jpg"
     },
     {
         id: 5,
@@ -37,7 +41,8 @@ const FALLBACK_WATCHES = [
         price: 89000,
         carat_weight: 6.4,
         case_material: "18k Yellow Gold",
-        category_name: "Celestial Tourbillon"
+        category_name: "Celestial Tourbillon",
+        image: "images/watch-5.jpg"
     },
     {
         id: 6,
@@ -45,7 +50,8 @@ const FALLBACK_WATCHES = [
         price: 52000,
         carat_weight: 4.0,
         case_material: "Platinum 950",
-        category_name: "Nocturne Diamond"
+        category_name: "Nocturne Diamond",
+        image: "images/watch-6.jpg"
     }
 ];
 
@@ -58,7 +64,11 @@ async function loadProducts() {
     try {
         const response = await fetch("/api/products");
         if (!response.ok) throw new Error("API unavailable");
-        allWatches = await response.json();
+        const rows = await response.json();
+        allWatches = rows.map((item, idx) => ({
+            ...item,
+            image: item.image || `images/watch-${(idx % 6) + 1}.jpg`
+        }));
     } catch {
         allWatches = FALLBACK_WATCHES;
     }
@@ -71,41 +81,61 @@ function renderWatches(watches) {
     if (!grid) return;
 
     grid.innerHTML = watches.map(w => `
-        <article class="card">
-            <div>
-                <div class="card-top">
-                    <span class="category-tag">${w.category_name}</span>
-                    <span class="carat-pill">${w.carat_weight} ct</span>
+        <article class="product-card">
+            <div class="photo-box">
+                <img
+                    src="${w.image}"
+                    alt="${w.name}"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="photo-placeholder" style="display:none;">
+                    <span>${w.category_name}</span>
+                    <strong>${w.carat_weight} ct</strong>
+                    <span>Add ${w.image} to images/</span>
                 </div>
-                <h3>${w.name}</h3>
-                <p class="specs">${w.case_material} &bull; Hand-finished setting</p>
             </div>
-            <div>
-                <div class="price-row">
-                    <span class="price">$${Number(w.price).toLocaleString()}</span>
-                    <span class="cert">GIA Certified</span>
-                </div>
-                <button class="btn-rose" onclick="buyWatch(${w.id}, '${w.name.replace(/'/g, "\\'")}')">
-                    Reserve Timepiece
-                </button>
+            <div class="card-meta-line">
+                <span class="product-title">${w.name}</span>
+                <span class="product-price">$${Number(w.price).toLocaleString()}</span>
             </div>
+            <p class="product-sub">${w.carat_weight} ct &bull; ${w.case_material}</p>
+            <div class="swatch-row">
+                <span class="swatch rose"></span>
+                <span class="swatch silver"></span>
+                <span class="swatch gold"></span>
+            </div>
+            <button class="reserve-btn" onclick="buyWatch(${w.id}, '${w.name.replace(/'/g, "\\'")}')">
+                RESERVE
+            </button>
         </article>
     `).join("");
 }
 
+function applyFilter(val) {
+    const selectEl = document.getElementById("caratFilter");
+    if (selectEl) selectEl.value = val;
+
+    document.querySelectorAll(".cat-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === val);
+    });
+
+    if (val === "high") {
+        renderWatches(allWatches.filter(w => Number(w.carat_weight) >= 5.0));
+    } else if (val === "classic") {
+        renderWatches(allWatches.filter(w => Number(w.carat_weight) < 5.0));
+    } else {
+        renderWatches(allWatches);
+    }
+}
+
 const filterSelect = document.getElementById("caratFilter");
 if (filterSelect) {
-    filterSelect.addEventListener("change", (e) => {
-        const val = e.target.value;
-        if (val === "high") {
-            renderWatches(allWatches.filter(w => Number(w.carat_weight) >= 5.0));
-        } else if (val === "classic") {
-            renderWatches(allWatches.filter(w => Number(w.carat_weight) < 5.0));
-        } else {
-            renderWatches(allWatches);
-        }
-    });
+    filterSelect.addEventListener("change", (e) => applyFilter(e.target.value));
 }
+
+document.querySelectorAll(".cat-chip").forEach(btn => {
+    btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+});
 
 async function buyWatch(productId, watchName) {
     const userId = localStorage.getItem("leiliansera_user_id") || 1;
@@ -156,7 +186,7 @@ if (regForm) {
 
 const badge = document.getElementById("clientBadge");
 if (badge && localStorage.getItem("leiliansera_user_id")) {
-    badge.textContent = `VIP Member (ID: ${localStorage.getItem("leiliansera_user_id")})`;
+    badge.textContent = `VIP #${localStorage.getItem("leiliansera_user_id")}`;
 }
 
 loadProducts();
