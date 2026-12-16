@@ -7,35 +7,54 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="topbar-note">Complimentary Private Concierge &bull; Certified Natural Diamonds</div>
+    <div class="announcement-bar">
+        LEILIANSERA &bull; DIAMOND WATCH BOUTIQUE &bull; CERTIFIED NATURAL STONES
+    </div>
 
-    <header class="navbar">
-        <div class="logo">LEILIAN<span>SERA</span></div>
-        <nav>
-            <a href="index.html" class="active">Collection</a>
-            <a href="register.html">Private Club</a>
+    <header class="site-header">
+        <a href="index.html" class="brand-logo">LEILIAN<span>SERA</span></a>
+        <nav class="main-nav">
+            <a href="index.html" class="active">CATALOG</a>
+            <a href="#collections">COLLECTIONS</a>
+            <a href="register.html">PRIVATE CLUB</a>
+            <span id="clientBadge" class="member-pill">GUEST #1</span>
         </nav>
     </header>
 
-    <section class="hero">
-        <span class="eyebrow">Boutique Edit &bull; Rose Gold &amp; Platinum</span>
-        <h1>Everyday Grace in <em>Diamond Light</em></h1>
-        <p>Delicate pavé bracelets, warm rose gold tones, and timeless watches crafted to stay close.</p>
+    <section class="banner-wrap">
+        <div class="banner-card">
+            <div class="banner-text">
+                <p class="banner-tag">THIS IS THE COLLECTION</p>
+                <h1>Diamond Watches &amp; <em>Fine Jewelry</em></h1>
+                <p>Rose gold, white gold, and platinum timepieces with sparkling pavé settings.</p>
+            </div>
+        </div>
     </section>
 
-    <section class="controls">
-        <div class="filter-group">
-            <label for="caratFilter">Diamond Weight:</label>
+    <section id="collections" class="category-strip">
+        <button class="cat-chip active" data-filter="all">
+            <span class="chip-dot"></span>
+            <span>All Models</span>
+        </button>
+        <button class="cat-chip" data-filter="high">
+            <span class="chip-dot"></span>
+            <span>5.0+ Carats</span>
+        </button>
+        <button class="cat-chip" data-filter="classic">
+            <span class="chip-dot"></span>
+            <span>Under 5.0 ct</span>
+        </button>
+        <div class="select-wrap">
+            <label for="caratFilter">Filter:</label>
             <select id="caratFilter">
-                <option value="all">All Timepieces (6 Models)</option>
-                <option value="high">High Jewelry (5.0+ Carats)</option>
-                <option value="classic">Delicate Solitaire (Under 5.0 Carats)</option>
+                <option value="all">All Timepieces (6)</option>
+                <option value="high">High Carat (5.0+ ct)</option>
+                <option value="classic">Classic (&lt; 5.0 ct)</option>
             </select>
         </div>
-        <span id="clientBadge" class="badge">Guest Client (ID: 1)</span>
     </section>
 
-    <main id="productsGrid" class="grid"></main>
+    <main id="productsGrid" class="catalog-grid"></main>
 
     <script src="js/shop-api.js"></script>
 </body>
