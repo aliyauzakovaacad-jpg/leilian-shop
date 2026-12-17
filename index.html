@@ -17,6 +17,9 @@
             <a href="index.html" class="active">CATALOG</a>
             <a href="#collections">COLLECTIONS</a>
             <a href="register.html">PRIVATE CLUB</a>
+            <button type="button" id="openCartBtn" class="cart-btn">
+                CART (<span id="cartCount">0</span>)
+            </button>
             <span id="clientBadge" class="member-pill">GUEST #1</span>
         </nav>
     </header>
@@ -55,6 +58,33 @@
     </section>
 
     <main id="productsGrid" class="catalog-grid"></main>
+
+    <!-- Выдвижная корзина -->
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Selection</h3>
+            <button type="button" id="closeCartBtn" class="close-cart-btn">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-summary-row">
+                <span>Total Carats:</span>
+                <strong id="cartTotalCarats">0.0 ct</strong>
+            </div>
+            <div class="cart-summary-row">
+                <span>Total Amount:</span>
+                <strong id="cartTotalPrice">$0</strong>
+            </div>
+            <p id="cartAuthHint" class="cart-hint"></p>
+            <button type="button" id="checkoutBtn" class="reserve-btn">PLACE ORDER</button>
+            <p id="cartMessage" class="status-msg"></p>
+        </div>
+    </aside>
+    <div id="cartBackdrop" class="cart-backdrop"></div>
+
+    <footer class="site-footer">
+        <p>LEILIANSERA Diamond Timepieces Boutique &bull; Certified Natural Diamonds</p>
+    </footer>
 
     <script src="js/shop-api.js"></script>
 </body>
