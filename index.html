@@ -59,11 +59,33 @@
 
     <main id="productsGrid" class="catalog-grid"></main>
 
+    <!-- 4 информационные карточки -->
+    <section class="info-cards-section">
+        <div class="info-cards-grid">
+            <article class="info-card">
+                <h3>Luxury Watches</h3>
+                <p>Explore certified natural diamond timepieces crafted in rose gold, white gold, and platinum 950 with sparkling pavé settings.</p>
+            </article>
+            <article class="info-card">
+                <h3>Authenticity Guarantee</h3>
+                <p>Every Leiliansera watch comes with an official gemological certificate confirming diamond clarity, carat weight, and provenance.</p>
+            </article>
+            <article class="info-card">
+                <h3>Private Concierge</h3>
+                <p>Join our Private Club to reserve limited-edition pieces in a single click and arrange insured worldwide delivery.</p>
+            </article>
+            <article class="info-card">
+                <h3>Buying Safely</h3>
+                <p>We protect every order with insured shipping, 14-day inspection period, and dedicated client support from selection to delivery.</p>
+            </article>
+        </div>
+    </section>
+
     <!-- Выдвижная корзина -->
     <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
         <div class="cart-header">
             <h3>Your Selection</h3>
-            <button type="button" id="closeCartBtn" class="close-cart-btn">&times;</button>
+            <button type="button" id="closeCartBtn" class="close-cart-btn" aria-label="Close cart">&times;</button>
         </div>
         <div id="cartItems" class="cart-items"></div>
         <div class="cart-footer">
@@ -82,8 +104,92 @@
     </aside>
     <div id="cartBackdrop" class="cart-backdrop"></div>
 
+    <!-- Футер в стиле твоего бутика -->
     <footer class="site-footer">
-        <p>LEILIANSERA Diamond Timepieces Boutique &bull; Certified Natural Diamonds</p>
+        <div class="footer-top">
+            <div class="footer-widget">
+                <h4>Leiliansera Newsletter</h4>
+                <button type="button" class="footer-outline-btn">Subscribe now for free</button>
+            </div>
+            <div class="footer-widget">
+                <h4>Settings</h4>
+                <select class="footer-select" aria-label="Region and currency">
+                    <option value="en-usd">COM | English | USD</option>
+                    <option value="fr-eur">FR | Français | EUR</option>
+                    <option value="de-eur">DE | Deutsch | EUR</option>
+                    <option value="ru-usd">RU | Русский | USD</option>
+                </select>
+            </div>
+            <div class="footer-widget">
+                <h4>Boutique Theme</h4>
+                <select class="footer-select" aria-label="Theme">
+                    <option value="light">Light Pearl (Default)</option>
+                    <option value="rose">Soft Rose</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h4>Buy at Leiliansera</h4>
+                <ul>
+                    <li><a href="#collections">Diamond Collection</a></li>
+                    <li><a href="#collections">High Carat (5.0+ ct)</a></li>
+                    <li><a href="#collections">Authenticity Guarantee</a></li>
+                    <li><a href="#collections">Insured Delivery</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Private Club</h4>
+                <ul>
+                    <li><a href="register.html">Create Account</a></li>
+                    <li><a href="register.html">VIP Concierge</a></li>
+                    <li><a href="index.html">Track Reservations</a></li>
+                    <li><a href="index.html">Care Guide</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>About Leiliansera</h4>
+                <ul>
+                    <li><a href="index.html">Our Heritage</a></li>
+                    <li><a href="index.html">Natural Stones</a></li>
+                    <li><a href="index.html">Boutiques</a></li>
+                    <li><a href="index.html">Legal Details</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Payment Methods</h4>
+                <div class="payment-badges">
+                    <span>VISA</span>
+                    <span>Mastercard</span>
+                    <span>AMEX</span>
+                    <span>Wire Transfer</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-countries">
+            <a href="#"><span>🇫🇷</span> France</a>
+            <a href="#"><span>🇩🇪</span> Deutschland</a>
+            <a href="#"><span>🇨🇭</span> Schweiz</a>
+            <a href="#"><span>🇮🇹</span> Italia</a>
+            <a href="#"><span>🇬🇧</span> United Kingdom</a>
+            <a href="#"><span>🇺🇸</span> United States</a>
+            <a href="#"><span>🇪🇸</span> España</a>
+            <a href="#"><span>🇳🇱</span> Nederland</a>
+            <a href="#"><span>🇧🇪</span> Belgium</a>
+            <a href="#"><span>🇦🇹</span> Österreich</a>
+            <a href="#"><span>🇯🇵</span> 日本</a>
+            <a href="#"><span>🇰🇷</span> 대한민국</a>
+            <a href="#"><span>🇰🇬</span> Kyrgyzstan</a>
+            <a href="#"><span>🇦🇪</span> UAE</a>
+            <a href="#"><span>🇸🇬</span> Singapore</a>
+            <a href="#"><span>🇨🇦</span> Canada</a>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 LEILIANSERA Diamond Timepieces Boutique &bull; Certified Natural Diamonds</p>
+        </div>
     </footer>
 
     <script src="js/shop-api.js"></script>
