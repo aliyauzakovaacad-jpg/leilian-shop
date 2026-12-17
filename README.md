@@ -31,7 +31,7 @@ Student code: 1/ Aliya Uzakova     My shop sells: Luxury diamond watches
 * `orders`: Stores watch reservations — which user ordered which watch, the quantity, and the date.
 * `reviews`: Stores customer ratings (1 to 5) and comments for the watches.
 
-**2. What is a primary key? Example from your tables.**
+**2. What is a primary key? Example from my tables.**
 A primary key is a unique number (`id`) for every row in a table so the database never mixes two records up. For example, in my `products` table, `id = 1` is *Leiliansera Imperial Solitaire* and `id = 2` is *Leiliansera Celestial Tourbillon*.
 
 **3. How does the table orders connect users and products?**
