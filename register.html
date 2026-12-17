@@ -23,14 +23,23 @@
     <main class="form-container">
         <p class="banner-tag">PRIVATE CLIENT ACCESS</p>
         <h2>Join Leiliansera Club</h2>
-        <p>Save your profile to reserve limited diamond pieces in a single click.</p>
+        <p>Create your account to add limited diamond pieces to your bag and place orders.</p>
+
         <form id="registerForm">
             <input type="text" id="fullName" placeholder="Full Name" required>
             <input type="email" id="email" placeholder="Email Address" required>
             <input type="password" id="password" placeholder="Password" required>
             <button type="submit" class="reserve-btn">CREATE ACCOUNT</button>
         </form>
+
         <p id="regMessage" class="status-msg"></p>
+
+        <div id="accountActions" class="account-actions" style="display: none; margin-top: 16px;">
+            <a href="index.html" class="reserve-btn" style="display: inline-block; text-decoration: none;">
+                CONTINUE TO CATALOG &amp; CART
+            </a>
+            <button type="button" id="logoutBtn" class="secondary-btn">SIGN OUT</button>
+        </div>
     </main>
 
     <script src="js/shop-api.js"></script>
